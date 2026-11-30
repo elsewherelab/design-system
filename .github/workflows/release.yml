@@ -17,7 +17,7 @@ concurrency:
 
 env:
   # Apps that install @elsewherelab/design-system. Each runs its own "Design system update" workflow.
-  APPS: elsewherelab/landing-page
+  APPS: elsewherelab/landing-page elsewherelab/web-app
 
 jobs:
   release:
