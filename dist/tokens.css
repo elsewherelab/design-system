@@ -128,10 +128,10 @@
   --color-warning-soft: #FFF5E0;
   --color-whatsapp: #25D366;
   --color-white: #FFFFFF;
-  --font-family: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-family-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-family-display: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
-  --font-family-sans: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family: 'Funnel Sans', sans-serif;
+  --font-family-body: 'Inter', sans-serif;
+  --font-family-display: 'Funnel Display', sans-serif;
+  --font-family-sans: 'Funnel Sans', sans-serif;
   --font-letter-spacing-eyebrow: 0.08em;
   --font-letter-spacing-group: 0.06em;
   --font-letter-spacing-loose: 0.1em;

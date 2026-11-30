@@ -26,10 +26,8 @@ for (const raw of ds.split('\n')) {
 }
 
 const cssName = t => '--' + t.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase().replace(/\./g, '-');
-// shortcut: the fallback stacks are fixed here; move them to Brilliant if a brand ever needs different fallbacks.
-const FALLBACK = { 'font.family.display': ", 'Funnel Sans', system-ui, sans-serif" };
 const unit = (t, v) => {
-  if (t.startsWith('font.family')) return `'${v}'${FALLBACK[t] || ", system-ui, -apple-system, 'Segoe UI', sans-serif"}`;
+  if (t.startsWith('font.family')) return `'${v}', sans-serif`; // plain fallback: glyphs the font lacks (arrows) render as before on the landing
   if (/^(spacing|radius|font\.size|stroke\.width)\./.test(t)) return `${v}px`;
   if (t.startsWith('font.letterSpacing.')) return `${v}em`;
   if (t.startsWith('motion.duration.')) return `${v}ms`;
