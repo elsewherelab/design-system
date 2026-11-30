@@ -1,0 +1,88 @@
+// Mirror of the statements in Brilliant's Styles/default.ds (project happy-bagel/untitled) that brilliant/resolved.json
+// cannot carry: workspace mode branches, aliases that must follow the accent, and the typography and shadow composites.
+// Brilliant is the source of truth. Re-sync this file from there; never edit values here first.
+
+// Workspace modes: agency = $default, venue = workspace.venue.
+color.accent        { $default: #0064E0, workspace.venue: #DC2626 }   // primary action, selected state
+color.accent.alt    { $default: #00B2FF, workspace.venue: #FB7185 }   // gradient end (progress, AI avatar)
+color.accent.hover  { $default: #0057C4, workspace.venue: #B91C1C }   // primary button hover
+color.accent.text   { $default: #0057C4, workspace.venue: #B91C1C }   // accent text on a soft fill
+color.accent.soft   { $default: #EEF5FF, workspace.venue: #FEF0F0 }   // selected nav, processing pill
+color.accent.soft2  { $default: #DCEBFF, workspace.venue: #FECDD3 }   // empty image gradient
+color.accent.line   { $default: #9CC6FF, workspace.venue: #FDA4AF }   // AI box, changed field, selected amenity
+color.accent.line.soft { $default: #C9DDF7, workspace.venue: #F7CDD2 } // AI-filled field, drop zone dash
+color.accent.tint   { $default: #F6FAFF, workspace.venue: #FFF8F8 }   // AI-filled field bg, drop zone
+color.ring          { $default: #0064E01A, workspace.venue: #DC26261A } // 4px focus halo (10%)
+color.ring.strong   { $default: #0064E038, workspace.venue: #DC262638 } // focus outline, primary shadow (22%)
+color.logo.start    { $default: #0064E0, workspace.venue: #9F1239 }   // logo gradient start
+color.logo.end      { $default: #00B2FF, workspace.venue: #FB7185 }   // logo gradient end
+
+// Aliases: they follow the token they name in every mode.
+color.primary:             color.accent
+color.primary.container:   color.accent.soft
+color.surface.selected:    color.accent.soft
+color.on-surface.selected: color.accent
+color.avatar.1:            color.accent
+
+// Typography composites (this design's; Brilliant's stock display/h1-h4/editorial styles are not used).
+typography.body.lg:     { fontFamily: font.family, fontSize: 15, fontWeight: 400, lineHeight: 1.6 }  // page subtitle, long text
+typography.body.sm:     { fontFamily: font.family, fontSize: 13, fontWeight: 400, lineHeight: 1.45 } // tables, notes, chat
+typography.button:      { fontFamily: font.family, fontSize: 14, fontWeight: 600, lineHeight: 1.2 }  // .btn
+typography.label:       { fontFamily: font.family, fontSize: 12, fontWeight: 600, lineHeight: 1.45 } // field label, table th
+typography.page.title:  { fontFamily: font.family.display, fontSize: 30, fontWeight: 600, lineHeight: 1.15 } // page h1
+typography.page.title.mobile: { fontFamily: font.family.display, fontSize: 24, fontWeight: 600, lineHeight: 1.15 } // page h1 at 900px and below
+typography.kpi.value:   { fontFamily: font.family.display, fontSize: 30, fontWeight: 600, lineHeight: 1 }   // KPI number, tabular numbers
+typography.brand:       { fontFamily: font.family.display, fontSize: 18, fontWeight: 600, lineHeight: 1.2 } // wordmark
+typography.card.title:  { fontFamily: font.family.display, fontSize: 16, fontWeight: 600, lineHeight: 1.3 } // card title
+typography.date:        { fontFamily: font.family.display, fontSize: 18, fontWeight: 600, lineHeight: 1.1 } // event date day
+typography.body:        { fontFamily: font.family, fontSize: 14, fontWeight: 400, lineHeight: 1.45 } // body
+typography.body.strong: { fontFamily: font.family, fontSize: 14, fontWeight: 600, lineHeight: 1.45 }
+typography.nav:         { fontFamily: font.family, fontSize: 14, fontWeight: 500, lineHeight: 1.45 } // nav item
+typography.button.sm:   { fontFamily: font.family, fontSize: 13, fontWeight: 600, lineHeight: 1.2 }  // small button, chip, segment
+typography.pill:        { fontFamily: font.family, fontSize: 12, fontWeight: 600, lineHeight: 1.2 }  // pill
+typography.badge:       { fontFamily: font.family, fontSize: 11, fontWeight: 600, lineHeight: 1.2 }  // badge, date month
+typography.modal.title: { fontFamily: font.family.display, fontSize: 20, fontWeight: 600, lineHeight: 1.2 } // modal title
+typography.body.sm.relaxed: { fontFamily: font.family, fontSize: 13, fontWeight: 400, lineHeight: 1.6 } // modal and long help text
+typography.brand.lg:    { fontFamily: font.family.display, fontSize: 20, fontWeight: 600, lineHeight: 1.2 }  // sign-in wordmark
+typography.auth.title:  { fontFamily: font.family.display, fontSize: 32, fontWeight: 600, lineHeight: 1.12 } // sign-in h1 (28 at 900px and below)
+typography.auth.hero:   { fontFamily: font.family.display, fontSize: 40, fontWeight: 600, lineHeight: 1.08 } // sign-in hero h2
+typography.auth.body:   { fontFamily: font.family, fontSize: 15, fontWeight: 400, lineHeight: 1.5 }          // sign-in body text
+typography.auth.button: { fontFamily: font.family, fontSize: 15, fontWeight: 600, lineHeight: 1.2 }          // sign-in button, inputs
+typography.auth.label:  { fontFamily: font.family, fontSize: 13, fontWeight: 600, lineHeight: 1.4 }          // sign-in field label
+typography.auth.code:   { fontFamily: font.family.display, fontSize: 24, fontWeight: 600, lineHeight: 1 }    // code digit (22 on mobile)
+typography.eyebrow:     { fontFamily: font.family, fontSize: 13, fontWeight: 600, lineHeight: 1.4 }          // uppercase, font.letterSpacing.eyebrow
+typography.m.title:     { fontFamily: font.family.display, fontSize: 30, fontWeight: 600, lineHeight: 1.1 }  // mobile title
+typography.m.welcome:   { fontFamily: font.family.display, fontSize: 34, fontWeight: 600, lineHeight: 1.1 }  // mobile welcome title
+typography.m.section:   { fontFamily: font.family.display, fontSize: 19, fontWeight: 600, lineHeight: 1.2 }  // mobile h2
+typography.m.name:      { fontFamily: font.family.display, fontSize: 24, fontWeight: 600, lineHeight: 1.15 } // lead name
+typography.m.stat:      { fontFamily: font.family.display, fontSize: 22, fontWeight: 600, lineHeight: 1.1 }  // mobile stat
+typography.m.big:       { fontFamily: font.family, fontSize: 16, fontWeight: 600, lineHeight: 1.2 }          // mobile big button
+typography.m.back:      { fontFamily: font.family, fontSize: 16, fontWeight: 500, lineHeight: 1.2 }          // mobile back link
+typography.m.tab:       { fontFamily: font.family, fontSize: 11, fontWeight: 600, lineHeight: 1.2 }          // tab bar label
+typography.m.statusbar: { fontFamily: font.family, fontSize: 15, fontWeight: 600, lineHeight: 1.2 }          // phone status bar
+typography.title.lg:    { fontFamily: font.family.display, fontSize: 28, fontWeight: 600, lineHeight: 1.15 } // flow step 1 h1, mobile notif title
+typography.title.md:    { fontFamily: font.family.display, fontSize: 26, fontWeight: 600, lineHeight: 1.15 } // property h1, flow h1, viewer welcome
+typography.title.xs:    { fontFamily: font.family.display, fontSize: 22, fontWeight: 600, lineHeight: 1.2 }  // viewer info title, QR sheet title
+typography.title.2xs:   { fontFamily: font.family.display, fontSize: 15, fontWeight: 600, lineHeight: 1.2 }  // viewer corner title, flow day, card subtitle
+typography.choice:      { fontFamily: font.family.display, fontSize: 19, fontWeight: 600, lineHeight: 1.2 }  // flow choice title
+
+// Elevation (Brilliant's stock shadow.2xs-2xl and inner are not used).
+shadow.seg:     [ drop(y: 1,  blur: 3,  color: #0E11161F) ]  // selected segment
+shadow.hover:   [ drop(y: 10, blur: 28, color: #0E111614) ]  // property card hover
+shadow.menu:    [ drop(y: 12, blur: 32, color: #0E111626) ]  // dropdown menu
+shadow.popover: [ drop(y: 16, blur: 40, color: #0E111629) ]  // workspace switcher
+shadow.bar:     [ drop(y: 12, blur: 32, color: #0E111647) ]  // save bar
+shadow.toast:   [ drop(y: 12, blur: 32, color: #00000040) ]  // toast
+shadow.modal:   [ drop(y: 24, blur: 64, color: #0000004D) ]  // modal
+shadow.primary: [ drop(y: 6,  blur: 16, color: color.ring.strong) ] // primary button, follows workspace
+shadow.focus:   [ drop(blur: 0, spread: 4, color: color.ring) ]     // focused input, AI box halo
+shadow.primary.lg: [ drop(y: 8, blur: 20, color: color.ring.strong) ] // sign-in primary button
+shadow.auth.card:  [ drop(y: 20, blur: 50, color: #00000040) ]        // sign-in hero card
+shadow.glass:  [ drop(y: 8,  blur: 24, color: #0E111629) ] // viewer glass corner panels
+shadow.dark:   [ drop(y: 12, blur: 32, color: #0E11164D) ] // viewer dark dock
+shadow.pop:    [ drop(y: 16, blur: 48, color: #0E11164D) ] // viewer popovers, spot menu
+shadow.viewer.modal: [ drop(y: 24, blur: 64, color: #00000059) ] // viewer modal
+shadow.hot:    [ drop(y: 4,  blur: 12, color: #0000004D) ] // hotspot ring
+shadow.phone:  [ drop(y: 40, blur: 80, color: #0E111640) ] // phone frame
+shadow.push:   [ drop(y: 12, blur: 32, color: #0000002E) ] // push notification
+shadow.qr:     [ drop(y: 8,  blur: 24, color: #0E11160F) ] // QR card
