@@ -39,13 +39,25 @@ const accent = tokens.modes[workspace]['color.accent']; // workspace: 'agency' |
 - Never write a hex value, px size, duration or easing in app code. If a value is missing, add a token in Brilliant first.
   What may stay in code: layout geometry that is not a design value (percent positions, grid fractions, aspect ratios, keyframe offsets, z-index), media-query breakpoints (CSS variables cannot be used there), SVG path and SMIL animation attributes, and the 0/1/100% / `auto` / keyword values.
 
-## Change a token
-1. Change it in Brilliant (`Styles/default.ds`). Screens and components there update.
-2. Sync the mirror. Ask Claude to "sync design tokens from Brilliant": it saves Brilliant's resolved tokens
-   (`convert_html` with `tokens: true`) and runs `node scripts/import-resolved.mjs <file>`, then copies any changed
-   mode branch, alias, typography or shadow statement into `brilliant/default.ds`.
-3. `npm run build && npm test`, bump the version, commit, tag (`git tag v1.1.0`), push.
-4. Projects pick it up by moving their dependency to the new tag.
+## Change a token (the pipeline)
+```
+Brilliant ──(1 sync)──► brilliant/ on main ──(2 Release workflow)──► vX.Y.Z tag ──(3 app workflow)──► app deploy branch ──► Render
+```
+1. **Brilliant → this repo (one message).** Change the token in Brilliant (`Styles/default.ds`), then ask Claude to
+   "sync design tokens from Brilliant". Brilliant has no public API (its MCP server runs on your machine), so this step
+   runs through Claude: it saves the resolved tokens (`convert_html` with `tokens: true`), runs
+   `node scripts/import-resolved.mjs <file>`, copies changed mode branches, aliases, typography and shadows into
+   `brilliant/default.ds`, and pushes to `main`.
+2. **Release (GitHub Actions, `.github/workflows/release.yml`).** A push that changes `brilliant/` or `build.mjs` builds
+   `dist/`, runs the tests, compares `dist/tokens.css` with the last release and tags the next version: a removed token
+   is a major version, an added token minor, changed values a patch. Then it notifies the apps listed in `APPS`
+   (needs the `APPS_DISPATCH_TOKEN` secret; without it the apps find the release within the hour).
+3. **Apps (their "Design system update" workflow).** Each app installs the new version on its deploy branch, checks that
+   every `var(--…)` it uses still exists, builds, and pushes. Its host deploys the push. If a token the app uses was
+   removed or renamed, the workflow fails and nothing is pushed; fix the app (or the token) and run it again.
+
+Add an app: copy the landing page's `.github/workflows/design-system-update.yml` (set `DEPLOY_BRANCH`) and add the
+repo to `APPS` in `release.yml`.
 
 Animations are documented in Brilliant (Motion section, start and end frames); their durations are the
 `--motion-duration-*` tokens.

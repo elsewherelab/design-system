@@ -1,0 +1,77 @@
+# Brilliant sync → release. A push that changes the Brilliant mirror (brilliant/) or the build is built, tested,
+# versioned from what changed in dist/tokens.css, tagged, and announced to the apps that use it.
+name: Release design tokens
+
+on:
+  push:
+    branches: [main]
+    paths: ['brilliant/**', 'build.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  # Apps that install @elsewherelab/design-system. Each runs its own "Design system update" workflow.
+  APPS: elsewherelab/landing-page
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build and test
+        run: |
+          node build.mjs
+          node --test test.mjs
+
+      - name: Version from what changed
+        id: version
+        run: |
+          last=$(git tag --list 'v*' --sort=-v:refname | head -1)
+          if [ -n "$last" ]; then git show "$last:dist/tokens.css" > /tmp/prev.css; else : > /tmp/prev.css; fi
+          echo "last=$last" >> "$GITHUB_OUTPUT"
+          echo "next=$(node scripts/release.mjs /tmp/prev.css)" >> "$GITHUB_OUTPUT"
+
+      - name: Commit, tag, push
+        if: steps.version.outputs.next != ''
+        env:
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          sed -i "s|design-system#v[0-9.]*|design-system#v$NEXT|" README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist package.json README.md
+          git commit -m "Release v$NEXT" -m "$(cat .release-notes.txt)"
+          git tag "v$NEXT"
+          git push origin HEAD:main "v$NEXT"
+          {
+            echo "### Released v$NEXT (previous ${{ steps.version.outputs.last }})"
+            echo '```'; cat .release-notes.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tell the apps
+        # Needs the APPS_DISPATCH_TOKEN secret (fine-grained token, Contents: read and write on the app repos).
+        # Without it the apps still pick the release up on their own schedule.
+        if: steps.version.outputs.next != ''
+        env:
+          TOKEN: ${{ secrets.APPS_DISPATCH_TOKEN }}
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "No APPS_DISPATCH_TOKEN: apps update on their hourly check."; exit 0; fi
+          for repo in $APPS; do
+            curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$repo/dispatches" \
+              -d "{\"event_type\":\"design-system-release\",\"client_payload\":{\"version\":\"v$NEXT\"}}"
+            echo "Notified $repo"
+          done
