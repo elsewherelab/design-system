@@ -103,3 +103,23 @@ color.site.grad.end:   color.logo.end
 color.site.grad.light.start { $default: #7CC4FF, workspace.venue: #FDA4AF }
 color.site.grad.light.end   { $default: #B9E8FF, workspace.venue: #FFE4E6 }
 shadow.site.card: [ drop(y: 30, blur: 70, color: #0E1E3C14) ] // landing cards
+
+// Landing site scales: accent tints (mode branches) and shadows. Plain scale values come from resolved.json.
+color.site.accent.20     { $default: #0064E033, workspace.venue: #DC262633 }
+color.site.accent.32     { $default: #0064E052, workspace.venue: #DC262652 }
+color.site.accent.55     { $default: #0064E08C, workspace.venue: #DC26268C }
+color.site.accent.alt.28 { $default: #00B2FF47, workspace.venue: #FB718547 }
+shadow.site.1: [ drop(y: 12, blur: 28, color: color.site.ink.18) ]
+shadow.site.2: [ drop(y: 18, blur: 40, color: color.site.ink.14) ]
+shadow.site.3: [ drop(y: 1, blur: 4, color: color.site.ink.10) ]
+shadow.site.4: [ drop(y: 22, blur: 50, color: color.site.navy.16) ]
+shadow.site.5: [ drop(y: 24, blur: 60, color: color.site.navy.16) ]
+shadow.site.6: [ drop(y: 2, blur: 10, color: color.site.ink.12) ]
+shadow.site.7: [ drop(y: 2, blur: 12, color: color.site.black.30) ]
+shadow.site.8: [ drop(y: 8, blur: 30, color: color.site.black.18) ]
+shadow.site.9: [ inset(y: 1, blur: 0, color: color.site.white.12), drop(y: 18, blur: 50, color: color.site.black.45) ]
+shadow.site.10: [ inset(y: 1, blur: 0, color: color.site.white.90) ]
+shadow.site.11: [ inset(y: 1, blur: 0, color: color.site.white.95), inset(y: -1, blur: 0, color: color.site.white.30), drop(y: 18, blur: 50, color: color.site.ink.14) ]
+shadow.site.text: [ drop(y: 2, blur: 30, color: color.site.black.25) ]   // text-shadow
+shadow.site.accent: [ drop(y: 40, blur: 90, color: color.site.accent.20) ]       // highlighted pricing plan
+shadow.site.accent.icon: [ drop(y: 14, blur: 34, color: color.site.accent.32) ]  // process step icon, your step

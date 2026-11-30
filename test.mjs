@@ -35,3 +35,14 @@ test('landing site group', () => {
   assert.match(css, /--shadow-site-card: 0px 30px 70px 0px #0E1E3C14;/);
   assert.match(css, /--font-family-body: 'Inter'/);
 });
+
+test('composed and landing scale tokens', () => {
+  assert.match(css, /--radius-site-hero: clamp\(var\(--radius-site-hero-min\), 4vw, var\(--radius-site-hero-max\)\);/);
+  assert.match(css, /--size-site-fluid-4: clamp\(var\(--size-site-fluid-4-min\), 70vh, var\(--size-site-fluid-4-max\)\);/);
+  assert.match(css, /--motion-easing-site-1: cubic-bezier\(0\.2, 0\.7, 0\.2, 1\);/);
+  assert.match(css, /--shadow-site-11: inset 0px 1px 0px 0px var\(--color-site-white-95\), inset 0px -1px 0px 0px var\(--color-site-white-30\), 0px 18px 50px 0px var\(--color-site-ink-14\);/);
+  assert.match(css, /--shadow-site-text: 0px 2px 30px var\(--color-site-black-25\);/);
+  assert.match(css, /--size-site-62: 1240px;/);
+  assert.doesNotMatch(css, /-vw:|-x1:/);
+  assert.equal(json.modes.venue['color.site.accent.20'], '#DC262633');
+});
