@@ -86,3 +86,20 @@ shadow.hot:    [ drop(y: 4,  blur: 12, color: #0000004D) ] // hotspot ring
 shadow.phone:  [ drop(y: 40, blur: 80, color: #0E111640) ] // phone frame
 shadow.push:   [ drop(y: 12, blur: 32, color: #0000002E) ] // push notification
 shadow.qr:     [ drop(y: 8,  blur: 24, color: #0E11160F) ] // QR card
+
+// Landing site group: mode branches, aliases and shadow (plain values come from resolved.json).
+color.site.bg:     color.white
+color.site.card:   color.white
+color.site.pill:   color.white
+color.site.ink:    color.ink
+color.site.ink3:   color.ink2
+color.site.accent.hi   { $default: #9DD6FF, workspace.venue: #FECDD3 }
+color.site.accent.text { $default: #0057C2, workspace.venue: #B91C1C }
+color.site.accent.soft { $default: #EAF2FF, workspace.venue: #FEF0F0 }
+color.site.accent.deep { $default: #04122E, workspace.venue: #2A0A0E }
+color.site.grad.start: color.logo.start
+color.site.grad.mid    { $default: #008FF1, workspace.venue: #DC2626 }
+color.site.grad.end:   color.logo.end
+color.site.grad.light.start { $default: #7CC4FF, workspace.venue: #FDA4AF }
+color.site.grad.light.end   { $default: #B9E8FF, workspace.venue: #FFE4E6 }
+shadow.site.card: [ drop(y: 30, blur: 70, color: #0E1E3C14) ] // landing cards

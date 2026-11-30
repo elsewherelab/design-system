@@ -27,3 +27,11 @@ test('units and composites', () => {
   assert.match(css, /--shadow-primary: 0px 6px 16px 0px var\(--color-ring-strong\);/);
   assert.doesNotMatch(css, /undefined|NaN/);
 });
+
+test('landing site group', () => {
+  assert.equal(json.modes.venue['color.site.grad.start'], '#9F1239');
+  assert.equal(json.modes.venue['color.site.accent.soft'], '#FEF0F0');
+  assert.match(css, /--radius-site-plan: 30px;/);
+  assert.match(css, /--shadow-site-card: 0px 30px 70px 0px #0E1E3C14;/);
+  assert.match(css, /--font-family-body: 'Inter'/);
+});

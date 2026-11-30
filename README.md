@@ -1,4 +1,4 @@
-# Spaces Tours design system
+# Elsewhere Lab design system
 
 **The design lives in Brilliant**: project `happy-bagel/untitled` (https://brilliant.design/happy-bagel/untitled).
 Foundations, components, every screen and state, motion and guidelines are there. This repo only turns its
@@ -14,16 +14,16 @@ design tokens into files code can use. No project defines its own colours, sizes
 
 ## Use it in a project
 ```sh
-npm install git+https://github.com/<owner>/spaces-design-system.git#v1.0.0
+npm install github:elsewherelab/design-system#v1.1.0
 ```
 ```css
-@import "@spaces/design-system/tokens.css";
+@import "@elsewherelab/design-system/tokens.css";
 .card { background: var(--color-white); border: var(--stroke-width-subtle) solid var(--color-line); border-radius: var(--radius-card); }
 .card h2 { font: var(--typography-card-title); color: var(--color-ink); }
 .toast { box-shadow: var(--shadow-toast); transition: opacity var(--motion-duration-fast); }
 ```
 ```js
-import tokens from '@spaces/design-system/tokens.json' with { type: 'json' };
+import tokens from '@elsewherelab/design-system/tokens.json' with { type: 'json' };
 const accent = tokens.modes[workspace]['color.accent']; // workspace: 'agency' | 'venue'
 ```
 - Names: the Brilliant token with dots as dashes. `color.accent.soft` → `--color-accent-soft`, `font.lineHeight.snug` → `--font-line-height-snug`.
@@ -31,6 +31,7 @@ const accent = tokens.modes[workspace]['color.accent']; // workspace: 'agency' |
 - `--typography-*` are `font` shorthands (weight, size/line-height, family). Add `letter-spacing: var(--font-letter-spacing-eyebrow)` and `text-transform: uppercase` for the eyebrow style.
 - Workspaces: agency (blue) is the default. `data-workspace="venue"` on `<html>` or any container switches to crimson, aliases and accent shadows included.
 - Fonts: load Funnel Display (500, 600) and Funnel Sans (400 to 700), e.g. from Google Fonts. The tokens only name them.
+- The landing site has its own group: `--color-site-*`, `--radius-site-*`, `--shadow-site-card`, `--font-family-body` (Inter). Its accents follow the workspace (agency = Real Estate, venue = Events).
 - Never write a hex value, px size or duration in app code. If a value is missing, add a token in Brilliant first.
 
 ## Change a token

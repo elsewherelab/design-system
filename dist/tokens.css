@@ -71,6 +71,28 @@
   --color-scrim: #0E111673;
   --color-shadow: #0E1116;
   --color-sheet-scrim: #0E111666;
+  --color-site-accent-deep: #04122E;
+  --color-site-accent-hi: #9DD6FF;
+  --color-site-accent-soft: #EAF2FF;
+  --color-site-accent-text: #0057C2;
+  --color-site-bg: var(--color-white);
+  --color-site-bg2: #F5F7FB;
+  --color-site-card: var(--color-white);
+  --color-site-chip: #EEF1F6;
+  --color-site-faint: #8A93A0;
+  --color-site-grad-end: var(--color-logo-end);
+  --color-site-grad-light-end: #B9E8FF;
+  --color-site-grad-light-start: #7CC4FF;
+  --color-site-grad-mid: #008FF1;
+  --color-site-grad-start: var(--color-logo-start);
+  --color-site-ink: var(--color-ink);
+  --color-site-ink2: #525A66;
+  --color-site-ink3: var(--color-ink2);
+  --color-site-line: #E3E8EF;
+  --color-site-line2: #F3F5F9;
+  --color-site-muted: #646B76;
+  --color-site-nav: #FFFFFFEB;
+  --color-site-pill: var(--color-white);
   --color-success: #0B8A50;
   --color-success-container: #E8F8F0;
   --color-success-soft: #E8F8F0;
@@ -107,6 +129,7 @@
   --color-whatsapp: #25D366;
   --color-white: #FFFFFF;
   --font-family: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-family-display: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
   --font-family-sans: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-letter-spacing-eyebrow: 0.08em;
@@ -173,6 +196,16 @@
   --radius-pop: 22px;
   --radius-row: 14px;
   --radius-seg: 9px;
+  --radius-site-2xl: 40px;
+  --radius-site-card: 22px;
+  --radius-site-hero-max: 48px;
+  --radius-site-hero-min: 28px;
+  --radius-site-lg: 24px;
+  --radius-site-md: 20px;
+  --radius-site-modal: 32px;
+  --radius-site-plan: 30px;
+  --radius-site-sm: 16px;
+  --radius-site-xl: 28px;
   --radius-sm: 8px;
   --radius-tail: 4px;
   --radius-thumb: 8px;
@@ -289,6 +322,7 @@
   --shadow-phone: 0px 40px 80px 0px #0E111640;
   --shadow-push: 0px 12px 32px 0px #0000002E;
   --shadow-qr: 0px 8px 24px 0px #0E11160F;
+  --shadow-site-card: 0px 30px 70px 0px #0E1E3C14;
 }
 [data-workspace="venue"] {
   --color-accent: #DC2626;
@@ -304,4 +338,11 @@
   --color-ring-strong: #DC262638;
   --color-logo-start: #9F1239;
   --color-logo-end: #FB7185;
+  --color-site-accent-hi: #FECDD3;
+  --color-site-accent-text: #B91C1C;
+  --color-site-accent-soft: #FEF0F0;
+  --color-site-accent-deep: #2A0A0E;
+  --color-site-grad-mid: #DC2626;
+  --color-site-grad-light-start: #FDA4AF;
+  --color-site-grad-light-end: #FFE4E6;
 }
