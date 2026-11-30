@@ -68,7 +68,7 @@ jobs:
           TOKEN: ${{ secrets.APPS_DISPATCH_TOKEN }}
           NEXT: ${{ steps.version.outputs.next }}
         run: |
-          if [ -z "$TOKEN" ]; then echo "No APPS_DISPATCH_TOKEN: apps update on their hourly check."; exit 0; fi
+          if [ -z "$TOKEN" ]; then echo "No APPS_DISPATCH_TOKEN: apps update on their 6-hourly check."; exit 0; fi
           for repo in $APPS; do
             curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
               "https://api.github.com/repos/$repo/dispatches" \

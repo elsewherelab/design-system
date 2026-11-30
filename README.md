@@ -51,7 +51,7 @@ Brilliant ──(1 sync)──► brilliant/ on main ──(2 Release workflow)�
 2. **Release (GitHub Actions, `.github/workflows/release.yml`).** A push that changes `brilliant/` or `build.mjs` builds
    `dist/`, runs the tests, compares `dist/tokens.css` with the last release and tags the next version: a removed token
    is a major version, an added token minor, changed values a patch. Then it notifies the apps listed in `APPS`
-   (needs the `APPS_DISPATCH_TOKEN` secret; without it the apps find the release within the hour).
+   (needs the `APPS_DISPATCH_TOKEN` secret; without it the apps find the release within 6 hours).
 3. **Apps (their "Design system update" workflow).** Each app installs the new version on its deploy branch, checks that
    every `var(--…)` it uses still exists, builds, and pushes. Its host deploys the push. If a token the app uses was
    removed or renamed, the workflow fails and nothing is pushed; fix the app (or the token) and run it again.
