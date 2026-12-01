@@ -18,7 +18,7 @@ design tokens into files code can use. No project defines its own colours, sizes
 
 ## Use it in a project
 ```sh
-npm install github:elsewherelab/design-system#v1.2.0
+npm install github:elsewherelab/design-system#v1.4.0
 ```
 ```css
 @import "@elsewherelab/design-system/tokens.css";
