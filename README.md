@@ -10,11 +10,15 @@ design tokens into files code can use. No project defines its own colours, sizes
 | `dist/tokens.json` | The same values fully resolved per workspace, for JS (canvas, WebGL, charts, emails). |
 | `brilliant/resolved.json` | Mirror of Brilliant's resolved tokens (its stock template palettes left out). |
 | `brilliant/default.ds` | Mirror of the Brilliant statements the resolved list cannot carry: workspace modes, aliases, typography and shadow styles. |
+| `dist/icons.js` | `ICONS` (74 stroke icons, 24 viewBox) and `LOGO`, built from the two mirrors below. |
+| `brilliant/icons.json` | Mirror of Components › Icon and Components · Viewer & flows › Icon · viewer & flow: each variant's path from Brilliant's SVG export, in its 18px frame. |
+| `brilliant/logo.json` | Mirror of Foundations › Logo mark (SVG export; the gradient comes from `--color-logo-start/end`). |
+| `brilliant/assets/` → `dist/assets/` | Images the design places, exported from Brilliant (`sign-in-hero.jpg` = Screens › Sign-in › "hero · photo"). |
 | `build.mjs` | Builds `dist/` from `brilliant/`. `npm run check` fails when `dist/` is stale. |
 
 ## Use it in a project
 ```sh
-npm install github:elsewherelab/design-system#v1.3.0
+npm install github:elsewherelab/design-system#v1.2.0
 ```
 ```css
 @import "@elsewherelab/design-system/tokens.css";
@@ -48,6 +52,10 @@ Brilliant ──(1 sync)──► brilliant/ on main ──(2 Release workflow)�
    runs through Claude: it saves the resolved tokens (`convert_html` with `tokens: true`), runs
    `node scripts/import-resolved.mjs <file>`, copies changed mode branches, aliases, typography and shadows into
    `brilliant/default.ds`, and pushes to `main`.
+   Icons and the logo sync the same way ("sync icons from Brilliant"): Claude exports the icon variants and the logo
+   mark as SVG and writes their paths into `brilliant/icons.json` and `brilliant/logo.json`. A new icon is a new
+   variant of an Icon set in Brilliant. Images: the web editor cannot hand an image file to Claude, so export the
+   frame's image from Brilliant into `brilliant/assets/` under the same name (or ask Claude from the desktop app).
 2. **Release (GitHub Actions, `.github/workflows/release.yml`).** A push that changes `brilliant/` or `build.mjs` builds
    `dist/`, runs the tests, compares `dist/tokens.css` with the last release and tags the next version: a removed token
    is a major version, an added token minor, changed values a patch. Then it notifies the apps listed in `APPS`

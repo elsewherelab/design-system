@@ -6,7 +6,9 @@
   "type": "module",
   "exports": {
     "./tokens.css": "./dist/tokens.css",
-    "./tokens.json": "./dist/tokens.json"
+    "./tokens.json": "./dist/tokens.json",
+    "./icons.js": "./dist/icons.js",
+    "./assets/*": "./dist/assets/*"
   },
   "files": [
     "dist"
