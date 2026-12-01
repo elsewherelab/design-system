@@ -1,6 +1,6 @@
 {
   "name": "@elsewherelab/design-system",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "Elsewhere Lab design tokens (app and landing site), generated from the Brilliant project happy-bagel/untitled.",
   "type": "module",
@@ -8,7 +8,9 @@
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./dist/tokens.json"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "node build.mjs",
     "check": "node build.mjs --check",
