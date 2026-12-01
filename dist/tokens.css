@@ -139,6 +139,7 @@
   --color-site-white-88: #FFFFFFE0;
   --color-site-white-90: #FFFFFFE6;
   --color-site-white-95: #FFFFFFF2;
+  --color-spinner-track: #FFFFFF66;
   --color-success: #0B8A50;
   --color-success-container: #E8F8F0;
   --color-success-soft: #E8F8F0;
@@ -193,6 +194,7 @@
   --font-letter-spacing-site-7: -0.02em;
   --font-letter-spacing-snug: -0.0125em;
   --font-letter-spacing-tight: -0.025em;
+  --font-letter-spacing-title: -0.01em;
   --font-line-height-loose: 2;
   --font-line-height-none: 1;
   --font-line-height-normal: 1.5;
@@ -222,6 +224,7 @@
   --font-size-app-fluid-2-min: 26px;
   --font-size-app-fluid-3-max: 76px;
   --font-size-app-fluid-3-min: 40px;
+  --font-size-auth-mobile: 28px;
   --font-size-lg: 14px;
   --font-size-md: 13px;
   --font-size-site-1: 11px;
@@ -333,6 +336,7 @@
   --radius-item: 10px;
   --radius-kbd: 6px;
   --radius-lg: 10px;
+  --radius-line: 2px;
   --radius-mark: 11px;
   --radius-md: 9px;
   --radius-modal: 24px;
@@ -461,10 +465,13 @@
   --size-control-search: 38px;
   --size-control-seg: 30px;
   --size-control-sm: 32px;
+  --size-drop: 132px;
+  --size-flow-narrow: 880px;
   --size-icon: 18px;
   --size-icon-sm: 16px;
   --size-icon-xs: 14px;
   --size-input: 44px;
+  --size-input-sm: 42px;
   --size-menu: 160px;
   --size-modal: 460px;
   --size-panel: 1000px;
@@ -546,6 +553,7 @@
   --size-toggle: 36px;
   --size-toggle-knob: 16px;
   --size-topbar: 56px;
+  --size-wsmenu-top: 118px;
   --spacing-10xl: 32px;
   --spacing-11xl: 40px;
   --spacing-12xl: 48px;
@@ -674,12 +682,14 @@
   --stroke-width-none: 0px;
   --stroke-width-ring: 3px;
   --stroke-width-soft: 1.25px;
+  --stroke-width-spinner: 2.5px;
   --stroke-width-strong: 3px;
   --stroke-width-subtle: 1px;
   --stroke-width-thick: 8px;
   --stroke-width-thicker: 16px;
   --stroke-width-thickest: 48px;
   --visibility-bold: 0.8;
+  --visibility-dim: 0.3;
   --visibility-disabled-auth: 0.55;
   --visibility-faint: 0.1;
   --visibility-firm: 0.6;
@@ -794,6 +804,7 @@
   --typography-title-2xs: 600 15px/1.2 var(--font-family-display);
   --typography-choice: 600 19px/1.2 var(--font-family-display);
   --shadow-seg: 0px 1px 3px 0px #0E11161F;
+  --shadow-knob: 0px 1px 2px 0px #00000033;
   --shadow-hover: 0px 10px 28px 0px #0E111614;
   --shadow-menu: 0px 12px 32px 0px #0E111626;
   --shadow-popover: 0px 16px 40px 0px #0E111629;

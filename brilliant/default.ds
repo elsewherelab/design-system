@@ -69,6 +69,7 @@ typography.choice:      { fontFamily: font.family.display, fontSize: 19, fontWei
 
 // Elevation (Brilliant's stock shadow.2xs-2xl and inner are not used).
 shadow.seg:     [ drop(y: 1,  blur: 3,  color: #0E11161F) ]  // selected segment
+shadow.knob:    [ drop(y: 1,  blur: 2,  color: #00000033) ]  // toggle knob
 shadow.hover:   [ drop(y: 10, blur: 28, color: #0E111614) ]  // property card hover
 shadow.menu:    [ drop(y: 12, blur: 32, color: #0E111626) ]  // dropdown menu
 shadow.popover: [ drop(y: 16, blur: 40, color: #0E111629) ]  // workspace switcher
