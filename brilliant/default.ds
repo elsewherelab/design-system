@@ -27,6 +27,7 @@ color.avatar.1:            color.accent
 // Typography composites (this design's; Brilliant's stock display/h1-h4/editorial styles are not used).
 typography.body.lg:     { fontFamily: font.family, fontSize: 15, fontWeight: 400, lineHeight: 1.6 }  // page subtitle, long text
 typography.body.sm:     { fontFamily: font.family, fontSize: 13, fontWeight: 400, lineHeight: 1.45 } // tables, notes, chat
+typography.input:   { fontSize: font.size.md, fontWeight: font.weight.soft, lineHeight: 1.4 }   // form field text
 typography.button:      { fontFamily: font.family, fontSize: 14, fontWeight: 600, lineHeight: 1.2 }  // .btn
 typography.label:       { fontFamily: font.family, fontSize: 12, fontWeight: 600, lineHeight: 1.45 } // field label, table th
 typography.page.title:  { fontFamily: font.family.display, fontSize: 30, fontWeight: 600, lineHeight: 1.15 } // page h1
