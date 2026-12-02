@@ -3,19 +3,19 @@
 // Brilliant is the source of truth. Re-sync this file from there; never edit values here first.
 
 // Workspace modes: agency = $default, venue = workspace.venue.
-color.accent        { $default: #0064E0, workspace.venue: #DC2626 }   // primary action, selected state
-color.accent.alt    { $default: #00B2FF, workspace.venue: #FB7185 }   // gradient end (progress, AI avatar)
-color.accent.hover  { $default: #0057C4, workspace.venue: #B91C1C }   // primary button hover
-color.accent.text   { $default: #0057C4, workspace.venue: #B91C1C }   // accent text on a soft fill
-color.accent.soft   { $default: #EEF5FF, workspace.venue: #FEF0F0 }   // selected nav, processing pill
-color.accent.soft2  { $default: #DCEBFF, workspace.venue: #FECDD3 }   // empty image gradient
-color.accent.line   { $default: #9CC6FF, workspace.venue: #FDA4AF }   // AI box, changed field, selected amenity
-color.accent.line.soft { $default: #C9DDF7, workspace.venue: #F7CDD2 } // AI-filled field, drop zone dash
-color.accent.tint   { $default: #F6FAFF, workspace.venue: #FFF8F8 }   // AI-filled field bg, drop zone
-color.ring          { $default: #0064E01A, workspace.venue: #DC26261A } // 4px focus halo (10%)
-color.ring.strong   { $default: #0064E038, workspace.venue: #DC262638 } // focus outline, primary shadow (22%)
-color.logo.start    { $default: #0064E0, workspace.venue: #9F1239 }   // logo gradient start
-color.logo.end      { $default: #00B2FF, workspace.venue: #FB7185 }   // logo gradient end
+color.accent        { $default: #1E4FC2, workspace.venue: #8E1F4A }   // primary action, selected state
+color.accent.alt    { $default: #3D8BFF, workspace.venue: #D9668F }   // gradient end (progress, AI avatar)
+color.accent.hover  { $default: #173E9C, workspace.venue: #73183B }   // primary button hover
+color.accent.text   { $default: #1A45AD, workspace.venue: #7A1A40 }   // accent text on a soft fill
+color.accent.soft   { $default: #E6EDFB, workspace.venue: #F8E6ED }   // selected nav
+color.accent.soft2  { $default: #D3DFF7, workspace.venue: #F0CCDA }   // empty image gradient
+color.accent.line   { $default: #A9C0F0, workspace.venue: #E3A9BF }   // AI box, changed field, selected amenity
+color.accent.line.soft { $default: #C9D7F3, workspace.venue: #EFCAD8 } // AI-filled field, drop zone dash
+color.accent.tint   { $default: #F3F6FD, workspace.venue: #FCF4F7 }   // AI-filled field bg, drop zone
+color.ring          { $default: #1E4FC21A, workspace.venue: #8E1F4A1A } // 4px focus halo (10%)
+color.ring.strong   { $default: #1E4FC238, workspace.venue: #8E1F4A38 } // focus outline, primary shadow (22%)
+color.logo.start    { $default: #0F2A66, workspace.venue: #4A0E26 }   // logo gradient start
+color.logo.end      { $default: #3D8BFF, workspace.venue: #D9668F }   // logo gradient end
 
 // Aliases: they follow the token they name in every mode.
 color.primary:             color.accent
@@ -95,22 +95,22 @@ color.site.card:   color.white
 color.site.pill:   color.white
 color.site.ink:    color.ink
 color.site.ink3:   color.ink2
-color.site.accent.hi   { $default: #9DD6FF, workspace.venue: #FECDD3 }
-color.site.accent.text { $default: #0057C2, workspace.venue: #B91C1C }
-color.site.accent.soft { $default: #EAF2FF, workspace.venue: #FEF0F0 }
-color.site.accent.deep { $default: #04122E, workspace.venue: #2A0A0E }
+color.site.accent.hi   { $default: #A9C8FF, workspace.venue: #F0BFD1 }
+color.site.accent.text { $default: #1A45AD, workspace.venue: #7A1A40 }
+color.site.accent.soft { $default: #EDF2FC, workspace.venue: #FAEEF3 }
+color.site.accent.deep { $default: #0A1838, workspace.venue: #2A0816 }
 color.site.grad.start: color.logo.start
-color.site.grad.mid    { $default: #008FF1, workspace.venue: #DC2626 }
+color.site.grad.mid    { $default: #2F6FE0, workspace.venue: #B03A68 }
 color.site.grad.end:   color.logo.end
-color.site.grad.light.start { $default: #7CC4FF, workspace.venue: #FDA4AF }
-color.site.grad.light.end   { $default: #B9E8FF, workspace.venue: #FFE4E6 }
+color.site.grad.light.start { $default: #8DB4FF, workspace.venue: #E9A0BC }
+color.site.grad.light.end   { $default: #C9DBFF, workspace.venue: #F8D9E5 }
 shadow.site.card: [ drop(y: 30, blur: 70, color: #0E1E3C14) ] // landing cards
 
 // Landing site scales: accent tints (mode branches) and shadows. Plain scale values come from resolved.json.
-color.site.accent.20     { $default: #0064E033, workspace.venue: #DC262633 }
-color.site.accent.32     { $default: #0064E052, workspace.venue: #DC262652 }
-color.site.accent.55     { $default: #0064E08C, workspace.venue: #DC26268C }
-color.site.accent.alt.28 { $default: #00B2FF47, workspace.venue: #FB718547 }
+color.site.accent.20     { $default: #1E4FC233, workspace.venue: #8E1F4A33 }
+color.site.accent.32     { $default: #1E4FC252, workspace.venue: #8E1F4A52 }
+color.site.accent.55     { $default: #1E4FC28C, workspace.venue: #8E1F4A8C }
+color.site.accent.alt.28 { $default: #3D8BFF47, workspace.venue: #D9668F47 }
 shadow.site.1: [ drop(y: 12, blur: 28, color: color.site.ink.18) ]
 shadow.site.2: [ drop(y: 18, blur: 40, color: color.site.ink.14) ]
 shadow.site.3: [ drop(y: 1, blur: 4, color: color.site.ink.10) ]
