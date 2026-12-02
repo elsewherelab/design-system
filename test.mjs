@@ -11,12 +11,12 @@ test('dist matches the Brilliant mirror', () => {
 });
 
 test('workspace modes resolve, aliases follow the accent', () => {
-  assert.equal(json.modes.agency['color.accent'], '#0064E0');
-  assert.equal(json.modes.venue['color.accent'], '#DC2626');
-  assert.equal(json.modes.venue['color.avatar.1'], '#DC2626');
-  assert.equal(json.modes.venue['color.ink'], '#0E1116');
+  assert.equal(json.modes.agency['color.accent'], '#1E4FC2');
+  assert.equal(json.modes.venue['color.accent'], '#8E1F4A');
+  assert.equal(json.modes.venue['color.avatar.1'], '#8E1F4A');
+  assert.equal(json.modes.venue['color.ink'], '#1C1917');
   assert.match(css, /--color-avatar-1: var\(--color-accent\);/);
-  assert.match(css, /\[data-workspace="venue"\] \{\n  --color-accent: #DC2626;/);
+  assert.match(css, /\[data-workspace="venue"\] \{\n  --color-accent: #8E1F4A;/);
 });
 
 test('units and composites', () => {
@@ -29,8 +29,8 @@ test('units and composites', () => {
 });
 
 test('landing site group', () => {
-  assert.equal(json.modes.venue['color.site.grad.start'], '#9F1239');
-  assert.equal(json.modes.venue['color.site.accent.soft'], '#FEF0F0');
+  assert.equal(json.modes.venue['color.site.grad.start'], '#4A0E26');
+  assert.equal(json.modes.venue['color.site.accent.soft'], '#FAEEF3');
   assert.match(css, /--radius-site-plan: 30px;/);
   assert.match(css, /--shadow-site-card: 0px 30px 70px 0px #0E1E3C14;/);
   assert.match(css, /--font-family-body: 'Inter'/);
@@ -44,5 +44,5 @@ test('composed and landing scale tokens', () => {
   assert.match(css, /--shadow-site-text: 0px 2px 30px var\(--color-site-black-25\);/);
   assert.match(css, /--size-site-62: 1240px;/);
   assert.doesNotMatch(css, /-vw:|-x1:/);
-  assert.equal(json.modes.venue['color.site.accent.20'], '#DC262633');
+  assert.equal(json.modes.venue['color.site.accent.20'], '#8E1F4A33');
 });
