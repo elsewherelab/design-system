@@ -1,6 +1,6 @@
 {
   "name": "@elsewherelab/design-system",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Elsewhere Lab design tokens (app and landing site), generated from the Brilliant project happy-bagel/untitled.",
   "type": "module",
